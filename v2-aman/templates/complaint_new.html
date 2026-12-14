@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Buat Pengaduan{% endblock %}
+{% block content %}
+<header class="page-head"><div><h1>Buat Pengaduan</h1><p class="muted">Jelaskan masalah Anda sejelas mungkin agar cepat ditangani.</p></div></header>
+<form class="card form" method="post">
+  <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+  <label>Judul
+    <input name="title" required minlength="5" maxlength="100" value="{{ form.get('title','') }}" placeholder="Ringkas dan jelas">
+  </label>
+  <div class="two">
+    <label>Kategori
+      <select name="category">{% for c in CATEGORIES %}<option {{ 'selected' if form.get('category') == c }}>{{ c }}</option>{% endfor %}</select>
+    </label>
+    <label>Prioritas
+      <select name="priority">{% for p in PRIORITIES %}<option {{ 'selected' if (form.get('priority') or 'Sedang') == p }}>{{ p }}</option>{% endfor %}</select>
+    </label>
+  </div>
+  <label>Deskripsi
+    <textarea name="description" rows="7" required minlength="10" maxlength="2000" data-counter placeholder="Apa yang terjadi, di mana, dan sejak kapan?">{{ form.get('description','') }}</textarea>
+    <small class="counter muted"></small>
+  </label>
+  <div class="actions">
+    <a class="btn" href="{{ url_for('complaints') }}">Batal</a>
+    <button class="btn primary">Kirim Pengaduan</button>
+  </div>
+</form>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}Pengaduan{% endblock %}
+{% block content %}
+<header class="page-head">
+  <div>
+    <h1>{{ 'Semua Pengaduan' if g.user.role == 'admin' else 'Pengaduan Saya' }}</h1>
+    <p class="muted">{{ rows|length }} pengaduan ditemukan.</p>
+  </div>
+  <a class="btn primary" href="{{ url_for('complaint_new') }}"><svg><use href="#i-plus"/></svg>Buat Pengaduan</a>
+</header>
+
+<form class="filters card" method="get">
+  <input name="q" value="{{ q }}" placeholder="Cari judul atau isi pengaduan…" maxlength="80">
+  <select name="status">
+    <option value="">Semua status</option>
+    {% for s in STATUSES %}<option {{ 'selected' if s == status }}>{{ s }}</option>{% endfor %}
+  </select>
+  <button class="btn">Terapkan</button>
+</form>
+
+<section class="card">
+  {% if rows %}
+  <div class="rows">
+    {% for c in rows %}
+    <a class="row" href="{{ url_for('complaint_detail', cid=c.id) }}">
+      <div class="row-id">#{{ c.id }}</div>
+      <div class="row-main"><strong>{{ c.title }}</strong><span class="muted">{{ c.category }} · {{ c.full_name }} · {{ c.created_at|wib }}</span></div>
+      <span class="pri p-{{ c.priority|lower }}">{{ c.priority }}</span>
+      <span class="badge b-{{ c.status|lower }}">{{ c.status }}</span>
+    </a>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty">Tidak ada pengaduan yang cocok.</div>
+  {% endif %}
+</section>
+{% endblock %}

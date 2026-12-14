@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Admin{% endblock %}
+{% block content %}
+<header class="page-head"><div><h1>Halaman Admin</h1><p class="muted">Seharusnya hanya untuk administrator, tetapi bisa dibuka siapa saja.</p></div></header>
+<section class="card">
+  <h3>Konfigurasi database</h3>
+  <p class="muted">Username: <b>{{ db_user }}</b> · Password: <b>{{ db_password }}</b></p>
+</section>
+<section class="card">
+  <h3>Seluruh data pengaduan ({{ rows|length }})</h3>
+  <table>
+    <thead><tr><th>#</th><th>Pelapor</th><th>Judul</th><th>Status</th></tr></thead>
+    <tbody>{% for c in rows %}<tr><td>{{ c.id }}</td><td>{{ c.name }}</td><td>{{ c.title }}</td><td>{{ c.status }}</td></tr>{% endfor %}</tbody>
+  </table>
+</section>
+{% endblock %}

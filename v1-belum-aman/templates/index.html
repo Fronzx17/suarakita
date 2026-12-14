@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<header class="page-head">
+  <div><h1>Dashboard</h1><p class="muted">Ringkasan seluruh pengaduan yang masuk.</p></div>
+  <a class="btn primary" href="{{ url_for('new') }}">+ Buat Pengaduan</a>
+</header>
+<section class="stats">
+  <div class="stat"><span>Total</span><strong>{{ total }}</strong></div>
+  <div class="stat s-baru"><span>Baru</span><strong>{{ stats['Baru'] }}</strong></div>
+  <div class="stat s-diproses"><span>Diproses</span><strong>{{ stats['Diproses'] }}</strong></div>
+  <div class="stat s-selesai"><span>Selesai</span><strong>{{ stats['Selesai'] }}</strong></div>
+</section>
+<section class="card">
+  <div class="card-head"><h3>Pengaduan terbaru</h3><a href="{{ url_for('complaints') }}">Lihat semua →</a></div>
+  <div class="rows">
+    {% for c in rows %}
+    <a class="row" href="{{ url_for('edit', cid=c.id) }}">
+      <div class="row-main"><strong>{{ c.title }}</strong><span class="muted">{{ c.category }} · {{ c.name }} · {{ c.created_at }}</span></div>
+      <span class="badge b-{{ c.status|lower }}">{{ c.status }}</span>
+    </a>
+    {% else %}<div class="empty">Belum ada pengaduan.</div>{% endfor %}
+  </div>
+</section>
+{% endblock %}

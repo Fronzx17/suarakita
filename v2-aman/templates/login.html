@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block title %}Masuk{% endblock %}
+{% block public %}
+<div class="auth">
+  <section class="auth-hero">
+    <a class="brand light" href="#"><span class="logo"><svg><use href="#i-chat"/></svg></span><span>Suara<b>Kita</b></span></a>
+    <h1>Setiap suara<br>layak didengar.</h1>
+    <p>Sampaikan keluhan fasilitas, layanan, dan akademik. Pantau statusnya sampai selesai, secara transparan.</p>
+    <ul class="hero-points">
+      <li><svg><use href="#i-lock"/></svg> Login aman dengan hash password</li>
+      <li><svg><use href="#i-shield"/></svg> Akses dibatasi sesuai peran (RBAC)</li>
+      <li><svg><use href="#i-chat"/></svg> Setiap tanggapan tercatat jelas</li>
+    </ul>
+  </section>
+  <section class="auth-form">
+    <div class="card auth-card">
+      <h2>Masuk ke akun</h2>
+      <p class="muted">Gunakan username dan password Anda.</p>
+      {% include '_flash.html' %}
+      <form method="post" autocomplete="on">
+        <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+        <label>Username
+          <input name="username" required maxlength="50" autofocus autocomplete="username" placeholder="mis. budi">
+        </label>
+        <label>Password
+          <input name="password" type="password" required autocomplete="current-password" placeholder="••••••••">
+        </label>
+        <button class="btn primary block">Masuk</button>
+      </form>
+      <p class="alt">Belum punya akun? <a href="{{ url_for('register') }}">Daftar</a></p>
+    </div>
+  </section>
+</div>
+{% endblock %}

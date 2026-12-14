@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block title %}Pengaduan #{{ c.id }}{% endblock %}
+{% block content %}
+<a class="back" href="{{ url_for('complaints') }}">← Kembali</a>
+<header class="page-head">
+  <div>
+    <h1>{{ c.title }}</h1>
+    <p class="muted">#{{ c.id }} · oleh {{ c.full_name }} · {{ c.created_at|wib }}</p>
+  </div>
+  <span class="badge big b-{{ c.status|lower }}">{{ c.status }}</span>
+</header>
+
+<div class="detail">
+  <section class="card">
+    <div class="meta">
+      <span class="chip">{{ c.category }}</span>
+      <span class="pri p-{{ c.priority|lower }}">Prioritas {{ c.priority }}</span>
+    </div>
+    <p class="desc">{{ c.description }}</p>
+
+    <h3 class="sub">Tanggapan</h3>
+    {% if responses %}
+    <ol class="timeline">
+      {% for r in responses %}
+      <li><div class="dot"></div><div><strong>{{ r.full_name }}</strong> <span class="muted">· {{ r.created_at|wib }}</span><p>{{ r.message }}</p></div></li>
+      {% endfor %}
+    </ol>
+    {% else %}
+    <div class="empty small">Belum ada tanggapan dari admin.</div>
+    {% endif %}
+  </section>
+
+  {% if g.user.role == 'admin' %}
+  <aside class="card admin-box">
+    <h3>Tindakan Admin</h3>
+    <form method="post" action="{{ url_for('complaint_respond', cid=c.id) }}" class="form">
+      <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+      <label>Ubah status
+        <select name="status">{% for s in STATUSES %}<option {{ 'selected' if s == c.status }}>{{ s }}</option>{% endfor %}</select>
+      </label>
+      <label>Tanggapan
+        <textarea name="message" rows="4" maxlength="1000" placeholder="Tulis tanggapan (opsional)"></textarea>
+      </label>
+      <button class="btn primary block">Simpan</button>
+    </form>
+    <form method="post" action="{{ url_for('complaint_delete', cid=c.id) }}" data-confirm="Hapus pengaduan ini secara permanen?">
+      <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+      <button class="btn danger block">Hapus pengaduan</button>
+    </form>
+  </aside>
+  {% endif %}
+</div>
+{% endblock %}

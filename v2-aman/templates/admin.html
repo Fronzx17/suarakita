@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block title %}Panel Admin{% endblock %}
+{% block content %}
+<header class="page-head"><div><h1>Panel Admin</h1><p class="muted">Kelola pengguna dan pantau audit log keamanan.</p></div></header>
+
+<section class="card">
+  <div class="card-head"><h3>Pengguna</h3><span class="muted">{{ users|length }} akun</span></div>
+  <table>
+    <thead><tr><th>Nama</th><th>Username</th><th>Role</th><th>Pengaduan</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+    {% for u in users %}
+      <tr>
+        <td>{{ u.full_name }}</td><td>{{ u.username }}</td>
+        <td><span class="role {{ u.role }}">{{ u.role }}</span></td>
+        <td>{{ u.n }}</td>
+        <td>{{ 'Aktif' if u.active else 'Nonaktif' }}</td>
+        <td class="end">
+          {% if u.id != g.user.id %}
+          <form method="post" action="{{ url_for('admin_toggle_user', uid=u.id) }}">
+            <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+            <button class="btn small">{{ 'Nonaktifkan' if u.active else 'Aktifkan' }}</button>
+          </form>
+          {% endif %}
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+<section class="card">
+  <div class="card-head"><h3>Audit log terbaru</h3><span class="muted">25 aktivitas terakhir</span></div>
+  <table class="log">
+    <thead><tr><th>Waktu</th><th>User</th><th>Aksi</th><th>IP</th><th>Detail</th></tr></thead>
+    <tbody>
+    {% for l in logs %}
+      <tr>
+        <td>{{ l.ts|wib }}</td><td>{{ l.username }}</td>
+        <td><span class="act a-{{ 'bad' if l.action in ('LOGIN_FAILED','ACCESS_DENIED','LOGIN_LOCKED') else 'ok' }}">{{ l.action }}</span></td>
+        <td>{{ l.ip }}</td><td class="muted">{{ l.detail }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

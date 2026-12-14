@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}SuaraKita{% endblock %} · SuaraKita v1</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <a class="brand" href="{{ url_for('dashboard') }}">
+      <span class="logo">S</span><span>Suara<b>Kita</b></span>
+    </a>
+    <nav>
+      <a href="{{ url_for('dashboard') }}">Dashboard</a>
+      <a href="{{ url_for('complaints') }}">Semua Pengaduan</a>
+      <a href="{{ url_for('new') }}">Buat Pengaduan</a>
+      <a href="{{ url_for('admin') }}">Admin</a>
+    </nav>
+    <div class="me"><div class="who"><strong>Versi 1</strong><span class="role admin">belum aman</span></div></div>
+  </aside>
+  <main class="main">{% block content %}{% endblock %}</main>
+</div>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

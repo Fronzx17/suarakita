@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<header class="page-head">
+  <div>
+    <h1>Halo, {{ g.user.full_name.split()[0] }} 👋</h1>
+    <p class="muted">{{ 'Ringkasan seluruh pengaduan yang masuk.' if g.user.role == 'admin' else 'Ringkasan pengaduan yang Anda kirim.' }}</p>
+  </div>
+  <a class="btn primary" href="{{ url_for('complaint_new') }}"><svg><use href="#i-plus"/></svg>Buat Pengaduan</a>
+</header>
+
+<section class="stats">
+  <div class="stat"><span>Total</span><strong>{{ stats.total }}</strong></div>
+  <div class="stat s-baru"><span>Baru</span><strong>{{ stats.by_status['Baru'] }}</strong></div>
+  <div class="stat s-diproses"><span>Diproses</span><strong>{{ stats.by_status['Diproses'] }}</strong></div>
+  <div class="stat s-selesai"><span>Selesai</span><strong>{{ stats.by_status['Selesai'] }}</strong></div>
+</section>
+
+<section class="grid2">
+  <div class="card">
+    <h3>Per kategori</h3>
+    {% set mx = ([stats.by_category.values()|max, 1]|max) %}
+    <div class="bars">
+      {% for k, v in stats.by_category.items() %}
+      <div class="bar-row">
+        <span>{{ k }}</span>
+        <div class="track"><i data-w="{{ (v / mx * 100)|round|int }}"></i></div>
+        <b>{{ v }}</b>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="card">
+    <h3>Per status</h3>
+    {% set mx2 = ([stats.by_status.values()|max, 1]|max) %}
+    <div class="bars">
+      {% for k, v in stats.by_status.items() %}
+      <div class="bar-row">
+        <span>{{ k }}</span>
+        <div class="track t-{{ k|lower }}"><i data-w="{{ (v / mx2 * 100)|round|int }}"></i></div>
+        <b>{{ v }}</b>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <div class="card-head"><h3>Pengaduan terbaru</h3><a href="{{ url_for('complaints') }}">Lihat semua →</a></div>
+  {% if recent %}
+  <div class="rows">
+    {% for c in recent %}
+    <a class="row" href="{{ url_for('complaint_detail', cid=c.id) }}">
+      <div class="row-main"><strong>{{ c.title }}</strong><span class="muted">{{ c.category }} · {{ c.full_name }} · {{ c.created_at|wib }}</span></div>
+      <span class="pri p-{{ c.priority|lower }}">{{ c.priority }}</span>
+      <span class="badge b-{{ c.status|lower }}">{{ c.status }}</span>
+    </a>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty">Belum ada pengaduan. <a href="{{ url_for('complaint_new') }}">Buat yang pertama</a>.</div>
+  {% endif %}
+</section>
+{% endblock %}

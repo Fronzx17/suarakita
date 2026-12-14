@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}Daftar{% endblock %}
+{% block public %}
+<div class="auth">
+  <section class="auth-hero">
+    <a class="brand light" href="#"><span class="logo"><svg><use href="#i-chat"/></svg></span><span>Suara<b>Kita</b></span></a>
+    <h1>Mulai sampaikan<br>aspirasi Anda.</h1>
+    <p>Akun baru otomatis berperan sebagai <b>user</b> dengan hak akses minimum: membuat dan melihat pengaduan milik sendiri.</p>
+  </section>
+  <section class="auth-form">
+    <div class="card auth-card">
+      <h2>Buat akun</h2>
+      <p class="muted">Password minimal 8 karakter, kombinasi huruf dan angka.</p>
+      {% include '_flash.html' %}
+      <form method="post">
+        <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+        <label>Nama lengkap<input name="full_name" required maxlength="60"></label>
+        <label>Username<input name="username" required maxlength="30" autocomplete="username"></label>
+        <label>Password<input name="password" type="password" required minlength="8" autocomplete="new-password"></label>
+        <button class="btn primary block">Daftar</button>
+      </form>
+      <p class="alt">Sudah punya akun? <a href="{{ url_for('login') }}">Masuk</a></p>
+    </div>
+  </section>
+</div>
+{% endblock %}

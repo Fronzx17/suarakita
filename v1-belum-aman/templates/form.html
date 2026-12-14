@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}{{ 'Ubah' if c else 'Buat' }} Pengaduan{% endblock %}
+{% block content %}
+<header class="page-head"><div><h1>{{ 'Ubah' if c else 'Buat' }} Pengaduan</h1></div></header>
+<form class="card form" method="post">
+  {% if not c %}<label>Nama pelapor<input name="name" required></label>{% endif %}
+  <label>Judul<input name="title" required value="{{ c.title if c else '' }}"></label>
+  <div class="two">
+    <label>Kategori<select name="category">{% for x in ['Fasilitas','Akademik','Layanan','Keamanan','Lainnya'] %}<option {{ 'selected' if c and c.category == x }}>{{ x }}</option>{% endfor %}</select></label>
+    <label>Prioritas<select name="priority">{% for x in ['Rendah','Sedang','Tinggi'] %}<option {{ 'selected' if c and c.priority == x }}>{{ x }}</option>{% endfor %}</select></label>
+  </div>
+  {% if c %}<label>Status<select name="status">{% for x in ['Baru','Diproses','Selesai','Ditolak'] %}<option {{ 'selected' if c.status == x }}>{{ x }}</option>{% endfor %}</select></label>{% endif %}
+  <label>Deskripsi<textarea name="description" rows="6" required>{{ c.description if c else '' }}</textarea></label>
+  <div class="actions"><a class="btn" href="{{ url_for('complaints') }}">Batal</a><button class="btn primary">Simpan</button></div>
+</form>
+{% endblock %}

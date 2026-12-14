@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Pengaduan{% endblock %}
+{% block content %}
+<header class="page-head">
+  <div><h1>Semua Pengaduan</h1><p class="muted">{{ rows|length }} pengaduan.</p></div>
+  <a class="btn primary" href="{{ url_for('new') }}">+ Buat Pengaduan</a>
+</header>
+<section class="card">
+  <table>
+    <thead><tr><th>#</th><th>Judul</th><th>Pelapor</th><th>Kategori</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+    {% for c in rows %}
+      <tr>
+        <td>{{ c.id }}</td><td>{{ c.title }}</td><td>{{ c.name }}</td><td>{{ c.category }}</td>
+        <td><span class="badge b-{{ c.status|lower }}">{{ c.status }}</span></td>
+        <td class="end">
+          <a class="btn small" href="{{ url_for('edit', cid=c.id) }}">Ubah</a>
+          <a class="btn small danger" href="{{ url_for('delete', cid=c.id) }}">Hapus</a>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}
